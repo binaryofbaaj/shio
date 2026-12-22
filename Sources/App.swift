@@ -146,6 +146,7 @@ private func compose(w: Int, h: Int, place: Place, tides: Tides, now: Date, t: D
     """
 
     static func main() {
+        Console.setup()
         Place.app = "shio"
         var args = Array(CommandLine.arguments.dropFirst())
         if args.contains("--help") || args.contains("-h") { print(usage); return }
@@ -186,17 +187,15 @@ private func compose(w: Int, h: Int, place: Place, tides: Tides, now: Date, t: D
             return
         }
         let env = ProcessInfo.processInfo.environment
-        let tty = isatty(STDOUT_FILENO) == 1
+        let tty = Console.stdoutIsTTY
         let color = env["NO_COLOR"] == nil && (tty || env["FORCE_COLOR"] != nil)
-        if once || !tty || isatty(STDIN_FILENO) != 1 {
+        if once || !tty || !Console.stdinIsTTY {
             var (w, h) = tty ? terminalSize() : (100, 30)
             if let c = env["COLUMNS"].flatMap(Int.init), let l = env["LINES"].flatMap(Int.init) { (w, h) = (c, l) }
             print(compose(w: w, h: h - 1, place: place, tides: tides, now: now, t: 3, live: false).render(color: color))
             return
         }
-        signal(SIGINT) { _ in quitFlag = 1 }
-        signal(SIGTERM) { _ in quitFlag = 1 }
-        signal(SIGHUP) { _ in quitFlag = 1 }
+        Console.onQuit { _ in quitFlag = 1 }
         let terminal = Terminal()
         terminal.open()
         defer { terminal.close() }
@@ -219,7 +218,7 @@ private func compose(w: Int, h: Int, place: Place, tides: Tides, now: Date, t: D
             let clear = s != size ? "\u{1b}[2J" : ""
             size = s
             write(clear + "\u{1b}[H" + compose(w: s.0, h: s.1, place: place, tides: tides, now: Date(), t: Date().timeIntervalSince(began), live: true).render(color: color))
-            usleep(100_000)
+            Console.sleep(100_000)
         }
     }
 

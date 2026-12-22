@@ -12,7 +12,7 @@ Underneath is today's tide as a curve, with a marker for now, and one line: *↑
 
 ## Install
 
-**macOS 13 or later**, Apple Silicon or Intel:
+**macOS 13 or later**, Apple Silicon or Intel, in Terminal:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/binaryofbaaj/shio/main/install.sh | sh
@@ -20,9 +20,15 @@ shio --city Kamakura      # once: the coast you want to watch
 shio
 ```
 
-**From source:** `git clone https://github.com/binaryofbaaj/shio && cd shio && make install`
+**Windows 10 or 11**, in PowerShell or Windows Terminal:
 
-**Uninstall:** `rm ~/.local/bin/shio && rm -rf ~/.config/shio ~/Library/Caches/shio`
+```powershell
+irm https://raw.githubusercontent.com/binaryofbaaj/shio/main/install.ps1 | iex
+```
+
+**From source:** `git clone https://github.com/binaryofbaaj/shio && cd shio && make install` (on Windows, with [Swift](https://www.swift.org/install/windows/) installed: `.\build.ps1`)
+
+**Uninstall:** `rm ~/.local/bin/shio && rm -rf ~/.config/shio ~/Library/Caches/shio` (on Windows: `Remove-Item -Recurse $env:LOCALAPPDATA\Programs\shio`)
 
 ## Use
 
@@ -49,4 +55,5 @@ The Moon's phase is worked out on your Mac. Near full and new moon you get **spr
 make            # .build/shio
 make install    # ~/.local/bin/shio
 make dist       # universal release package: dist/shio-macos.tar.gz
+.\build.ps1 -Package   # Windows release package: dist\shio-windows-x64.zip
 ```

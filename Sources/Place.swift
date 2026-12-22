@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 // Where you are. Saved in ~/.config/<app>/place.json; found by city name with Open-Meteo's free geocoder,
 // or borrowed from tsuki or kissa if you set one there, or guessed from your time zone so it works offline.
